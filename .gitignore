@@ -44,3 +44,6 @@ Thumbs.db
 
 # AI 설정 (API 키가 들어 있어 올리지 않는다)
 ai.local.json
+
+# 개인 보고서는 올리지 않음
+docs/보고서/COOKER_개인보고서_*
