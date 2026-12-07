@@ -99,6 +99,10 @@
 
 ## 실행
 
+**바로 해 보기**: [Releases v1.0](https://github.com/Yoochoyoon/COOKER/releases/tag/v1.0)에서 `COOKER.zip`을 받아 압축을 풀고 `COOKER.exe`를 실행한다. (Windows)
+
+**Unity에서 열기**
+
 1. Unity Hub에서 이 폴더를 Add하고 **6000.3.22f1**로 연다. (팀 모두 같은 버전)
 2. `Assets/Scenes/SampleScene`을 열고 Play를 누른다. 씬에는 `GameFlow`만 있고, 화면은 모두 코드가 그린다.
 3. 빌드: File → Build Profiles에서 Windows로 빌드하면 `COOKER.exe`가 나온다. (`Builds/`는 깃에 올리지 않는다.)
