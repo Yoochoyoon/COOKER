@@ -265,7 +265,7 @@
   <tr><td>요리 사진 252장</td><td>ChatGPT 이미지 생성으로 시트를 만들고(일부 Gemini로 화질 향상) 잘라서 사용. 시트는 모두 유초윤이 생성(11/18 첫 시트 25장, 11/27 추가 227장). 계란프라이 1장은 팀이 만든 재료 그림을 확대</td><td>AI 생성물 · <code>docs/24요리그림출처.md</code>, <code>docs/32</code></td></tr>
   <tr><td>요리 이름·레시피 508개</td><td>344개는 Gemini(<code>gemini-2.5-flash</code>), 164개는 Claude가 규칙으로 작성. 30종은 팀이 엑셀로 직접 정한 이름</td><td>AI 생성물, 요리 전문가 검수 없음 · <code>docs/32</code></td></tr>
   <tr><td>효과음 14개, 배경 음악 3곡</td><td>외부 파일 없이 Python 코드로 합성</td><td>팀 제작 · <code>docs/22소리목록.md</code>, <code>docs/sfx_gen.py</code>, <code>docs/bgm_gen.py</code></td></tr>
-  <tr><td>재료·배경·UI 그림</td><td>팀(유초윤)이 시안과 파츠 제작 <span class="todo">【제작 도구 확인】</span></td><td><code>docs/13아트가이드.md</code></td></tr>
+  <tr><td>재료·배경·UI 그림</td><td>모두 ChatGPT 이미지 생성으로 만들어 파츠로 잘라 사용 (시안과 파츠는 주로 유초윤)</td><td>AI 생성물 · 규격은 <code>docs/13아트가이드.md</code></td></tr>
   <tr><td>재료 가격·유통기한</td><td>KAMIS 소매가, aT 달걀 가격, 식약처 소비기한 참고값, 온라인 판매가(2026.6~10 조사)</td><td><code>docs/14가격과유통기한근거.md</code> (항목별 출처)</td></tr>
   <tr><td>기획·코드 작성 보조</td><td>Claude Code (Anthropic). 게임 실행 중에는 쓰지 않음</td><td>커밋의 <code>Co-Authored-By: Claude</code> 줄</td></tr>
 </table>
@@ -281,7 +281,7 @@
 <h3>5-7. AI 사용</h3>
 <ul>
   <li><b>실행 중에는 AI를 쓰지 않는다.</b> 게임은 미리 만든 파일만 읽는다.</li>
-  <li>요리 사진 252장은 ChatGPT 이미지 생성으로 만들었다. 요리 이름·레시피 글 508개는 일부 Gemini, 나머지는 Claude가 규칙으로 썼다.</li>
+  <li>요리 사진 252장과 재료·배경·UI 그림은 모두 ChatGPT 이미지 생성으로 만들었다. 요리 이름·레시피 글 508개는 일부 Gemini, 나머지는 Claude가 규칙으로 썼다.</li>
   <li>기획 정리, 코드 작성, 테스트에 Claude(Claude Code)를 썼다. 해당 커밋에는 공동 작성자로 남아 있다. 각자의 질문·판단·확인 과정은 개인 보고서에 적었다.</li>
 </ul>
 
