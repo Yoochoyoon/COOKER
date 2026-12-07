@@ -101,6 +101,8 @@
 
 **바로 해 보기**: [Releases v1.0](https://github.com/Yoochoyoon/COOKER/releases/tag/v1.0)에서 `COOKER.zip`을 받아 압축을 풀고 `COOKER.exe`를 실행한다. (Windows)
 
+**실행 영상**: https://youtu.be/sRkeh6KgVsY
+
 **Unity에서 열기**
 
 1. Unity Hub에서 이 폴더를 Add하고 **6000.3.22f1**로 연다. (팀 모두 같은 버전)
