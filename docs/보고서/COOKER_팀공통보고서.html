@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>COOKER 팀 공통 보고서</title>
+<style>
+  @page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+  body { font-family: "Malgun Gothic", "맑은 고딕", sans-serif; font-size: 10pt; line-height: 1.6; color: #222; }
+  h1 { font-size: 22pt; margin: 0 0 4px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #e07a2f; padding-bottom: 3px; margin: 22px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 6px; page-break-after: avoid; }
+  .tag { display: inline-block; background: #e07a2f; color: #fff; border-radius: 3px; padding: 0 6px; font-size: 9pt; margin-right: 4px; }
+  .sub { color: #666; margin: 0 0 12px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; page-break-inside: avoid; }
+  th, td { border: 1px solid #bbb; padding: 4px 6px; vertical-align: top; font-size: 9pt; }
+  th { background: #f6ebe0; text-align: left; }
+  code { font-family: Consolas, monospace; font-size: 8.5pt; background: #f3f3f3; padding: 0 3px; border-radius: 2px; }
+  .shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+  .shots figure { margin: 0; page-break-inside: avoid; }
+  .shots img { width: 100%; border: 1px solid #ccc; }
+  figcaption { font-size: 8.5pt; color: #555; }
+  .note { background: #fff6e5; border-left: 4px solid #e0a030; padding: 6px 10px; margin: 8px 0; font-size: 9pt; }
+  .todo { background: #ffe9e9; border: 1px dashed #d55; padding: 1px 4px; }
+  .flow { font-family: Consolas, monospace; background: #f6f6f6; padding: 6px 10px; border-radius: 4px; font-size: 9pt; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .pb { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<h1>COOKER 팀 공통 보고서</h1>
+<p class="sub">일주일치 장바구니로 7일을 버티는 코믹 생존 요리 게임 · Unity 6 (6000.3.22f1) 2D URP · Windows</p>
+
+<table>
+  <tr><th style="width:22%">팀명</th><td>COOKER</td></tr>
+  <tr><th>팀원</th><td>유초윤(팀장), 윤혁진, 영은</td></tr>
+  <tr><th>GitHub 저장소</th><td>https://github.com/Yoochoyoon/COOKER (공개)</td></tr>
+  <tr><th>실행 영상</th><td><span class="todo">【영상 링크 넣기】</span></td></tr>
+  <tr><th>실행 파일</th><td><span class="todo">【빌드 zip 받는 곳 넣기】</span> · 압축을 풀고 <code>COOKER.exe</code> 실행 (자세한 방법은 5장)</td></tr>
+  <tr><th>개발 기간</th><td>2026-11-01 기획 문서 시작 → 11-17 ~ 12-01 기말 개발 (기능 동결 11-28)</td></tr>
+</table>
+
+<div class="shots">
+  <figure><img src="img/01_title.jpg"><figcaption>타이틀</figcaption></figure>
+  <figure><img src="img/02_lobby.jpg"><figcaption>로비 (자취방)</figcaption></figure>
+</div>
+
+<!-- ========================= T1 ========================= -->
+<h2><span class="tag">T1</span>1. 기획 의도와 목표</h2>
+
+<h3>1-1. 누구에게, 어떤 경험을</h3>
+<table>
+  <tr><th style="width:18%">대상</th><td>자취를 시작했거나 곧 시작할 대학생. 장을 봐도 재료를 상하게 하고, 결국 라면으로 버티는 경험이 있는 사람.</td></tr>
+  <tr><th>목표</th><td>"한정된 돈과 상하는 재료로 일주일을 직접 해 먹으며 버틴다"는 자취 생활의 고민을 짧고 웃긴 게임으로 겪게 한다.</td></tr>
+  <tr><th>핵심 경험</th><td><b>계획</b>(무엇을 사서 7일에 어떻게 나눌까) → <b>조작</b>(불 앞에서 알맞게 익힌 순간에 꺼내기) → <b>결과</b>(만족도와 다음 주 예산) → <b>수집</b>(도감·칭호·퀘스트)</td></tr>
+  <tr><th>분위기</th><td>코믹. 엄마가 보내 준 달걀 하나로 시작하고, 엄마의 한마디가 힌트가 되며, 먹을 게 없으면 "엄마 몰래 비상 라면"으로 하루를 넘긴다.</td></tr>
+</table>
+
+<h3>1-2. 핵심 규칙</h3>
+<ul>
+  <li><b>한 주 = 장보기 1번 + 하루 7번.</b> 주 시작에 예산 안에서 재료를 사고, 하루마다 재료와 조리 방식을 골라 요리한다.</li>
+  <li><b>압박 장치 2개: 예산과 유통기한.</b> 첫 주 예산 10,000원, 다음 주 예산은 <code>6,000원 + 평균 만족도 × 60원</code>(6,000~12,000원). 재료값은 매주 8% 오른다. 가격과 유통기한은 실제 소매가와 소비기한을 근거로 정했다(<code>docs/14</code>).</li>
+  <li><b>조리 판정.</b> 재료마다 기본 점수가 있고, 방식과의 궁합(fit), 익힘 단계, 방식별 조작 결과가 곱해져 만족도(0~100, 별 0~5개)가 된다.</li>
+  <li><b>실패 조건.</b> 그날 먹을 요리가 없으면 굶는다. 주마다 비상 라면 1번은 넘어가고, 두 번째로 굶으면 판이 끝난다. 기록은 "버틴 일수".</li>
+  <li><b>주 결산.</b> 만족도 50% + 메뉴 다양성 30% + 남은 재료 20%로 S/A/B/C 등급을 매기고, 이 성적이 다음 주 예산이 된다.</li>
+</ul>
+
+<h3>1-3. 만들 범위 (확정 범위)</h3>
+<table>
+  <tr><th style="width:25%">구분</th><th>범위</th></tr>
+  <tr><td>재료</td><td>7종: 달걀, 두부, 양파, 감자, 돼지고기, 김치, 새우(칭호로 해금). 재료마다 익힘 5단계 그림</td></tr>
+  <tr><td>조리 방식</td><td>4종: 굽기, 볶기, 끓이기, 튀기기(칭호로 해금). 방식마다 고유 조작 1개</td></tr>
+  <tr><td>화면</td><td>타이틀, 로비, 장보기, 하루 선택, 조리, 간 고르기, 식사, 주 결산, 굶음, 도감, 칭호, 퀘스트, 냉장고, 엄마의 전언, 도움말, 설정</td></tr>
+  <tr><td>수집</td><td>요리 252종(재료 1~3개 × 방식 4개)의 사진과 이름, 칭호 8개, 주간 퀘스트 5개</td></tr>
+  <tr><td>제외</td><td>모바일, 실행 중 AI 호출, 칭호별 영구 버프, 찌기·삶기 방식, 승리 엔딩 (4장에서 이유 설명)</td></tr>
+</table>
+
+<h3>1-4. 목표 → 규칙 → 범위의 연결</h3>
+<table>
+  <tr><th style="width:30%">자취의 고민</th><th style="width:35%">게임 규칙</th><th>구현한 것</th></tr>
+  <tr><td>돈이 모자라다</td><td>주간 예산, 매주 오르는 재료값</td><td>장보기 화면, 예산 공식, 가격 상승</td></tr>
+  <tr><td>재료가 상한다</td><td>재료별 유통기한</td><td>남은 일수 표시("오늘까지!", 2일 이하 빨간색)</td></tr>
+  <tr><td>요리가 서툴다</td><td>불 조절·타이밍 조작</td><td>불 게이지, 방식별 조작, 익힘 막대</td></tr>
+  <tr><td>결국 라면으로 버틴다</td><td>비상 라면 1회, 두 번째는 굶음</td><td>굶음 화면, 버틴 일수 기록</td></tr>
+  <tr><td>잘 해 먹으면 뿌듯하다</td><td>만족도 → 다음 주 예산, 수집</td><td>주 결산, 도감, 칭호, 퀘스트 보상</td></tr>
+</table>
+
+<!-- ========================= T2 ========================= -->
+<h2 class="pb"><span class="tag">T2</span>2. 핵심 기능 구현</h2>
+<p>핵심 기능은 <b>"장보기 → 하루 선택 → 조리 → 식사 → 주 결산"이 한 주로 이어지고, 그 결과가 다음 주 예산으로 돌아오는 순환</b>이다. 화면은 프리팹 없이 코드로 그린다(<code>GameFlow</code> + <code>UIKit</code>). 아래 코드 위치는 제출 시점 저장소 기준이다.</p>
+
+<div class="flow">로비 → 장보기 → [ 하루 선택 → 조리 → 간 고르기 → 식사 ] × 7일 → 주 결산 → 로비(다음 주)</div>
+
+<table>
+  <tr><th style="width:13%">기능</th><th style="width:27%">입력</th><th style="width:30%">처리</th><th style="width:15%">결과</th><th>코드 위치</th></tr>
+  <tr><td>장보기</td><td>숫자키·클릭으로 재료 담기/빼기, 구매 확정</td><td>예산 차감, 최소 개수 확인, 유통기한 붙여 냉장고에 넣기</td><td>냉장고 재료</td><td><code>GameFlow.Core.cs</code> <code>ShowShop()</code></td></tr>
+  <tr><td>하루 선택</td><td>재료를 철판에 올리고 방식 선택</td><td>재료 한도(1주차 2개, 이후 3개), 해금 방식 확인, 익는 속도 차이 경고</td><td>조리 시작</td><td><code>GameFlow.Core.cs</code> <code>ShowDay()</code></td></tr>
+  <tr><td>조리</td><td>불 세기(1·2·3 / 밸브), Space(뒤집기·젓기·뚜껑), 재료 넣기·꺼내기</td><td>매 프레임 재료별 익힘 진행, 불 게이지·방식별 조작·순서·시간을 판정</td><td>재료별 익힘 단계</td><td><code>GameFlow.Cook.cs</code> <code>StartCook()</code>, <code>Cook.cs</code>, <code>Cook.Fire/Order/Time/Whole.cs</code></td></tr>
+  <tr><td>간 고르기</td><td>4지선다(Q/W/E/R)</td><td>방식별 정답과 비교해 가감점</td><td>만족도 보정</td><td><code>GameFlow.CookSeason.cs</code>, <code>Cook.Season.cs</code></td></tr>
+  <tr><td>식사</td><td>(조리 완료)</td><td>만족도 계산, 아쉬운 점 2개 추출, 도감 등록</td><td>별점, 요리 사진·이름</td><td><code>GameFlow.Cook.cs</code> <code>FinishCook()</code>, <code>Cook.cs</code> <code>Satisfaction()</code>, <code>GameFlow.Core.cs</code> <code>ShowMeal()</code></td></tr>
+  <tr><td>주 결산</td><td>7일 종료</td><td>등급 계산, 다음 주 예산, 퀘스트 판정</td><td>등급·예산</td><td><code>GameFlow.Core.cs</code> <code>ShowResult()</code>, <code>NextWeek()</code>, <code>GameFlow.Quest.cs</code> <code>Quests.CloseWeek()</code></td></tr>
+  <tr><td>굶음</td><td>먹을 요리 없음</td><td>비상 라면 1회 허용, 두 번째는 종료</td><td>버틴 일수</td><td><code>GameFlow.Core.cs</code> <code>ShowRuined()</code></td></tr>
+  <tr><td>수집</td><td>새 요리, 칭호 조건, 퀘스트</td><td>도감·칭호 저장(플레이 기록), 퀘스트 보상 지급(+300원, 재료 1개)</td><td>해금, 보상</td><td><code>GameFlow.Dex.cs</code> <code>ShowDex()</code>, <code>Titles.cs</code>, <code>GameFlow.Quest.cs</code> <code>ShowQuests()</code></td></tr>
+  <tr><td>저장</td><td>하루 종료</td><td>판 진행 자동 저장, 에디터와 빌드 기록 폴더 분리</td><td>이어하기</td><td><code>RunSave.cs</code> <code>Save()/Load()</code>, <code>SaveDir.cs</code></td></tr>
+</table>
+
+<div class="shots">
+  <figure><img src="img/03_shop.jpg"><figcaption>① 장보기: 값과 남은 일수를 보고 예산 안에서 고른다</figcaption></figure>
+  <figure><img src="img/04_day.jpg"><figcaption>② 하루 선택: 재료를 철판에 올리고 방식을 고른다</figcaption></figure>
+  <figure><img src="img/05_cook.jpg"><figcaption>③ 조리: 불 게이지·밸브, 전체 익힘 막대, 방식별 조작</figcaption></figure>
+  <figure><img src="img/06_meal.jpg"><figcaption>④ 식사: 별점, 요리 사진·이름, 아쉬운 점</figcaption></figure>
+  <figure><img src="img/07_result.jpg"><figcaption>⑤ 주 결산: 등급과 다음 주 예산, 퀘스트 안내</figcaption></figure>
+  <figure><img src="img/08_quest.jpg"><figcaption>⑥ 퀘스트: 로비에서 보상(+300원, 재료) 받기</figcaption></figure>
+</div>
+
+<h3>2-1. 조리 판정의 구조</h3>
+<p>만족도 = 재료별 (기본 점수 × 방식 궁합 × 익힘·조작 계수)의 평균 × (모두 알맞게 익으면 섞기 보너스) + 간 보정 − 시간 감점 − 불 게이지 감점. 별 = 만족도 ÷ 20 반올림.<br>
+수치는 코드가 아니라 <code>Assets/Resources/Data/</code>의 ScriptableObject 에셋(재료 7개, 방식 4개, <code>Balance.asset</code>)에서 고치고, 바꾼 값과 이유는 모두 <code>docs/09</code>에 남겼다.</p>
+
+<h3>2-2. 방식별 고유 조작</h3>
+<table>
+  <tr><th style="width:15%">방식</th><th>조작</th><th style="width:35%">놓치면</th></tr>
+  <tr><td>굽기</td><td>뒤집기 버튼이 뜨는 순간 Space</td><td>뒤집기 감점</td></tr>
+  <tr><td>볶기</td><td>Space 연타로 젓기</td><td>멈추면 눌어붙어 계수 하락</td></tr>
+  <tr><td>끓이기</td><td>거품이 오르면 Space를 눌러 뚜껑</td><td>끓어넘침</td></tr>
+  <tr><td>튀기기</td><td>센불 유지로 기름 온도 지키기</td><td>눅눅함</td></tr>
+</table>
+
+<!-- ========================= T3 ========================= -->
+<h2 class="pb"><span class="tag">T3</span>3. 사용 흐름과 기본 완성도</h2>
+
+<h3>3-1. 처음 켠 사람의 흐름</h3>
+<ol>
+  <li><b>타이틀</b>: 새 게임 / 이어하기(저장이 없으면 회색) / 설정.</li>
+  <li><b>로비</b>: 장보기 시작, 도감, 칭호, 퀘스트 버튼. 남은 돈이 원 단위로 보인다.</li>
+  <li><b>장보기 → 하루 선택</b>: 첫날은 가이드가 철판에 재료 올리기와 방식 고르기를 순서대로 알려 준다.</li>
+  <li><b>조리 → 간 고르기 → 식사</b>: 7번 반복. 처음 두 주는 간 고르기에서 엄마 힌트가 나온다.</li>
+  <li><b>주 결산 → 로비</b>: 달성한 퀘스트를 받고 다음 주 장보기로 이어진다.</li>
+</ol>
+
+<h3>3-2. 조작 안내</h3>
+<ul>
+  <li><b>모든 버튼 글자 안에 단축키</b>를 <code>[키]</code>로 적었다. 마우스만으로도, 키보드만으로도 한 판을 끝낼 수 있다.</li>
+  <li><b>도움말(F1)</b> 4개 탭, <b>첫날 가이드</b>, <b>엄마의 전언(M)</b>: 가진 재료로 만들 수 있는 요리 3개를 추천한다.</li>
+  <li>로비 복귀처럼 진행을 잃을 수 있는 동작은 확인 창을 거친다.</li>
+</ul>
+
+<h3>3-3. 현재 상태 안내</h3>
+<table>
+  <tr><th style="width:22%">화면</th><th>플레이어가 보는 상태</th></tr>
+  <tr><td>장보기</td><td>남은 예산, 재료값, 유통기한, 담은 개수와 최소 개수</td></tr>
+  <tr><td>하루 선택</td><td>오늘 날짜(N주차 M일), 재료별 남은 일수(2일 이하 빨간색), 퀘스트 진행 칩("퀘스트 n/5 달성 · 다음: …"), 익는 속도가 크게 다른 재료 경고</td></tr>
+  <tr><td>조리</td><td>남은 시간, 불 게이지(초록 구간), 불 세기, 전체 익힘 막대(주황일 때 꺼내기), 재료 넣는 순서</td></tr>
+  <tr><td>식사</td><td>별점, 만족도 점수, 80점 미만이면 "아쉬운 점: 덜 익힘 · 불 세기" 같은 이유</td></tr>
+  <tr><td>결산</td><td>만족도·다양성·남은 재료 막대, 등급, 다음 주 예산, 이번 주 달성 퀘스트</td></tr>
+</table>
+
+<h3>3-4. 안정성</h3>
+<ul>
+  <li>그림·소리 파일이 없으면 단색 도형이나 무음으로 대신해 게임이 멈추지 않는다(<code>Art.Load</code>, <code>Sound</code>).</li>
+  <li>실행 중 인터넷과 AI를 쓰지 않는다. 요리 사진 252장, 이름·레시피 글은 모두 미리 만든 파일이다.</li>
+  <li>16:9가 아닌 창(4:3 등)에서 화면이 쏠리던 문제를 제출 직전에 고쳤다(<code>StageFit.cs</code>).</li>
+  <li>12-01 최종 빌드: 빌드 에러 0개. 최종·예비 빌드를 각각 실행해 로그에 오류가 없는 것을 확인했다.</li>
+</ul>
+
+<div class="shots">
+  <figure><img src="img/09_dex.jpg"><figcaption>도감: 252종, 못 만든 요리는 실루엣</figcaption></figure>
+  <figure><img src="img/02_lobby.jpg"><figcaption>로비: 장보기·도감·칭호·퀘스트(초록, 받을 것이 있으면 ! 표시)</figcaption></figure>
+</div>
+
+<!-- ========================= T4 ========================= -->
+<h2 class="pb"><span class="tag">T4</span>4. 기획 대비 결과와 한계</h2>
+
+<h3>4-1. 계획과 결과 비교</h3>
+<table>
+  <tr><th style="width:24%">계획 (문서)</th><th style="width:12%">결과</th><th>내용과 이유</th></tr>
+  <tr><td>코어 루프: 장보기 → 하루 × 7 → 결산 (<code>docs/01</code>)</td><td>완료</td><td>계획대로 구현. 결산 성적이 다음 주 예산이 되도록 주차를 이었다.</td></tr>
+  <tr><td>조리는 익힘 조작 하나만 (<code>docs/01</code>)</td><td>변경</td><td>현업자 피드백("조작에 재미")을 받아 방식별 고유 조작을 넣었다(<code>docs/08</code>). 이후 불 게이지, 재료 순서, 간 고르기, 시간 감점, 전체 익힘 5개를 더했다(<code>docs/26~30</code>).</td></tr>
+  <tr><td>방식 6개(찌기·삶기 포함) (<code>docs/08</code>)</td><td>변경</td><td>4개로 줄였다. 방식마다 조작·그림·사진이 따로 필요해 기간 안에 품질을 맞출 수 있는 수로 정했다.</td></tr>
+  <tr><td>칭호마다 영구 버프 4종 (<code>docs/08</code>)</td><td>일부</td><td>칭호 8개는 완성. 보상은 "자취 생존자" → 새우·튀기기 해금 1개만 넣었다. 버프마다 밸런스 검증이 필요해 범위를 줄였다.</td></tr>
+  <tr><td>실행 중 AI가 요리 이름·그림·분류 (<code>docs/07</code>, <code>08</code>)</td><td>변경</td><td>실행 중 AI 호출을 모두 뺐다. 시연을 인터넷과 API 키에 기대지 않기 위해서다. 대신 요리 사진 252장과 이름·레시피 글 508개를 미리 만들어 넣었다.</td></tr>
+  <tr><td>요리 사진 20~30장 (<code>docs/19</code>)</td><td>초과 완료</td><td>도감 전체 252장을 채웠다.</td></tr>
+  <tr><td>데이터 에셋화, 소리, 이어하기 (<code>docs/19</code>)</td><td>완료</td><td>수치는 ScriptableObject, 효과음 14개·배경 음악 3개(코드 합성), 하루 단위 자동 저장.</td></tr>
+  <tr><td>(계획에 없음) 주간 퀘스트</td><td>추가</td><td>"계속할 이유가 약하다"는 판단으로 기능 동결일(11/28)에 넣었다. 달성하면 +300원과 재료 1개.</td></tr>
+  <tr><td>지인 3~5명 플레이테스트 (<code>docs/11</code>)</td><td>일부</td><td>팀 내부 플레이와 한 주 전체를 자동으로 진행하는 테스트로 흐름을 확인하고 3차례 반영했다. <span class="todo">【외부 테스터 결과가 있으면 인원과 요약 넣기】</span></td></tr>
+  <tr><td>조리 화면 정보를 단계적으로 보여 주기 (<code>docs/33</code>)</td><td>미완</td><td>기능 동결 이후라 넣지 않았다. 첫날 가이드와 도움말로 대신한다.</td></tr>
+</table>
+
+<h3>4-2. 테스트에서 찾고 바꾼 것</h3>
+<table>
+  <tr><th style="width:35%">관찰</th><th>바꾼 것</th></tr>
+  <tr><td>별 4~5개가 너무 어렵다(팀 플레이)</td><td>판정 완화: 재료 기본 점수 상향, 익는 구간 확대, 감점 상한 30 → 15. 계산 결과 달걀 굽기 완벽 조작 62 → 92점, 감자 끓이기 11 → 70점(<code>docs/09</code>)</td></tr>
+  <tr><td>점수가 낮아도 이유를 모른다</td><td>식사 화면에 "아쉬운 점" 2개 표시</td></tr>
+  <tr><td>유통기한을 놓친다</td><td>"오늘까지! / 내일까지 / N일 남음" 표시, 2일 이하 빨간색</td></tr>
+  <tr><td>익는 속도가 크게 다른 재료를 같이 넣어 망친다</td><td>하루 선택에서 미리 경고</td></tr>
+  <tr><td>간 고르기 정답을 알 길이 없다</td><td>처음 두 주는 엄마 힌트(<code>docs/29</code>)</td></tr>
+  <tr><td>조리 화면 밸브와 게이지가 떨어져 있다</td><td>밸브를 타이밍 바와 한 줄로, 게이지 이름표 추가</td></tr>
+</table>
+
+<h3>4-3. 남은 한계</h3>
+<ul>
+  <li><b>승리 조건이 없다.</b> 목표가 "오래 버티기"뿐이라 언제 끝내야 할지, 무엇을 잘했는지가 흐릿하다. 퀘스트로 주간 목표를 일부 보완했다.</li>
+  <li><b>외부 사람의 플레이 검증이 부족하다.</b> 난이도 완화는 판정 코드로 점수를 계산해 확인했고, 많은 사람의 실제 손맛으로는 검증하지 못했다.</li>
+  <li><b>조리 화면 정보가 많다.</b> 불 게이지, 순서, 익힘 막대, 시간, 엄마 말풍선이 한 번에 나와 처음 하는 사람에게 부담이다.</li>
+  <li><b>요리 사진 중 약 5장에 얼룩</b>(양파가 들어간 끓이기 위주)이 있다. 진행에는 영향이 없다.</li>
+  <li><b>화풍이 섞여 있다.</b> 로비·장보기·하루 선택은 새 그림, 도감·칭호 등 일부 화면은 기본 카드 UI다.</li>
+  <li>소리는 코드로 합성해 저작권 문제는 없지만 품질은 단순하다.</li>
+  <li>칭호 보상이 튀기기 해금 1개뿐이다.</li>
+</ul>
+
+<h3>4-4. 개선 방향</h3>
+<ul>
+  <li>조리 화면을 주차별로 단계적으로 열기(1주차는 불 세기와 꺼내기만).</li>
+  <li>4주 버티기 같은 목표 엔딩과 칭호별 작은 버프.</li>
+  <li>외부 테스터 5명 이상으로 난이도와 이해도를 다시 측정.</li>
+</ul>
+
+<!-- ========================= T5 ========================= -->
+<h2 class="pb"><span class="tag">T5</span>5. 실행 안내와 자료 연결</h2>
+
+<h3>5-1. 빌드로 실행하기 (권장)</h3>
+<ol>
+  <li><span class="todo">【빌드 zip 받는 곳】</span>에서 <code>COOKER.zip</code>(약 65 MB)을 받는다.</li>
+  <li>압축을 <b>폴더째</b> 푼다. <code>COOKER.exe</code>, <code>UnityPlayer.dll</code>, <code>COOKER_Data</code>가 같은 폴더에 있어야 한다.</li>
+  <li><code>COOKER.exe</code>를 실행한다. Windows 10/11 64비트. 인터넷 연결과 설치가 필요 없다.</li>
+  <li>Windows가 "PC 보호" 창을 띄우면 "추가 정보 → 실행"을 누른다(서명하지 않은 실행 파일).</li>
+</ol>
+
+<h3>5-2. 소스로 실행하기</h3>
+<ol>
+  <li>저장소를 받는다: <code>git clone https://github.com/Yoochoyoon/COOKER.git</code></li>
+  <li>Unity Hub에서 폴더를 Add하고 <b>Unity 6000.3.22f1</b>로 연다.</li>
+  <li><code>Assets/Scenes/SampleScene</code>을 열고 Play. 화면은 모두 코드가 그린다.</li>
+  <li>빌드: File → Build Profiles → Windows → Build.</li>
+</ol>
+
+<h3>5-3. 조작</h3>
+<table>
+  <tr><th style="width:20%">화면</th><th>키</th></tr>
+  <tr><td>공통</td><td>Enter / Space = 기본 버튼, D = 도감, Esc = 팝업 닫기, F1 = 도움말</td></tr>
+  <tr><td>로비</td><td>Q = 퀘스트, T = 칭호</td></tr>
+  <tr><td>장보기</td><td>1~7 = 담기, Shift + 숫자 = 빼기, Enter = 구매 확정</td></tr>
+  <tr><td>하루 선택</td><td>클릭·끌기로 재료 올리기, Q/W/E/R = 굽기/볶기/끓이기/튀기기, M = 엄마의 전언</td></tr>
+  <tr><td>조리</td><td>1/2/3 = 약불/중불/강불(밸브도 가능), Space = 뒤집기·젓기·뚜껑, Z X C V B N = 재료 넣기·꺼내기, Enter = 조리 완료</td></tr>
+  <tr><td>간 고르기</td><td>Q/W/E/R</td></tr>
+</table>
+
+<h3>5-4. 자료 위치</h3>
+<table>
+  <tr><th style="width:32%">자료</th><th>위치 (저장소 안)</th></tr>
+  <tr><td>게임 소개, 실행, 조작</td><td><code>README.md</code></td></tr>
+  <tr><td>기획(코어 루프, 메커니즘, 보상)</td><td><code>docs/01</code>, <code>02</code>, <code>08</code>, <code>16</code>, <code>17</code></td></tr>
+  <tr><td>수치와 근거, 바꾼 이력</td><td><code>docs/09재료와방식수치초안.md</code>, <code>docs/14가격과유통기한근거.md</code></td></tr>
+  <tr><td>조리 규칙 명세</td><td><code>docs/26</code>(불 게이지) ~ <code>docs/30</code>(시간 감점)</td></tr>
+  <tr><td>화면별 설명과 스크린샷</td><td><code>docs/화면/</code>, <code>화면스샷/</code></td></tr>
+  <tr><td>플레이테스트·진단</td><td><code>docs/11</code>, <code>docs/33출시전진단.md</code>, 현업자 피드백 <code>docs/20</code></td></tr>
+  <tr><td>AI 사용 기록, 그림 출처</td><td><code>docs/32AI요리글생성기록.md</code>, <code>docs/24요리그림출처.md</code></td></tr>
+  <tr><td>작업 규칙, 파일 주인</td><td><code>CLAUDE.md</code></td></tr>
+  <tr><td>코드</td><td><code>Assets/Scripts/</code> (C# 42개 파일)</td></tr>
+</table>
+
+<h3>5-5. 팀 역할</h3>
+<table>
+  <tr><th style="width:18%">이름</th><th>맡은 부분 (자세한 기여는 개인 보고서)</th></tr>
+  <tr><td>유초윤 (팀장)</td><td>전체 흐름(장보기·하루 선택·식사·결산·굶음), 조리 판정과 수치, 데이터 에셋, UI 틀, 저장, 퀘스트, 빌드, 문서</td></tr>
+  <tr><td>윤혁진</td><td>도감, 칭호, 튀기기 연출, 도움말</td></tr>
+  <tr><td>영은</td><td>조리 화면, 로비, 불꽃 연출, 소리, 요리 사진</td></tr>
+</table>
+
+<h3>5-6. AI 사용</h3>
+<ul>
+  <li><b>실행 중에는 AI를 쓰지 않는다.</b> 게임은 미리 만든 파일만 읽는다.</li>
+  <li>요리 사진 252장은 ChatGPT 이미지 생성으로 만들었다. 요리 이름·레시피 글 508개는 일부 Gemini, 나머지는 Claude가 규칙으로 썼다.</li>
+  <li>기획 정리, 코드 작성, 테스트에 Claude(Claude Code)를 썼다. 해당 커밋에는 공동 작성자로 남아 있다. 각자의 질문·판단·확인 과정은 개인 보고서에 적었다.</li>
+</ul>
+
+</body>
+</html>
